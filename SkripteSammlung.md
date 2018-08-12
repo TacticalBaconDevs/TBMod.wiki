@@ -1,21 +1,27 @@
 ## SafeStart
--> Starten - GLOBAL ausführen: `[true] spawn TB_fnc_safe`<br>
--> Beenden - GLOBAL ausführen: `[false] spawn TB_fnc_safe`
+-> Starten - GLOBAL ausführen:<br>
+`[true] spawn TB_fnc_safe`<br>
+-> Beenden - GLOBAL ausführen:<br>
+`[false] spawn TB_fnc_safe`
 
 ## ZeusGruppe von der Karte verschwinden (Bluefortrack)
--> Ausblenden - LOKAL ausführen: `(group player) setVariable ["ace_map_hideBlueForceMarker", true, true]`<br>
--> (Wieder)Einblenden - LOKAL ausführen: `(group player) setVariable ["ace_map_hideBlueForceMarker", false, true]`
+-> Ausblenden - LOKAL ausführen:<br>
+`(group player) setVariable ["ace_map_hideBlueForceMarker", true, true]`<br>
+-> (Wieder)Einblenden - LOKAL ausführen:<br>
+`(group player) setVariable ["ace_map_hideBlueForceMarker", false, true]`
 
 ## GruppenID setzen
--> Person direkt anschauen und davorstehen - LOKAL ausführen: `cursorObject setGroupIdGlobal ["Alpha"]`
+-> Person direkt anschauen und davorstehen - LOKAL ausführen:<br>
+`cursorObject setGroupIdGlobal ["Alpha"]`
 
 ## Als Tier spawnen
 -> LOKAL ausführen - TIER außer Fische -> https://community.bistudio.com/wiki/Arma_3_CfgVehicles_Animals<br>
     `_tier = createAgent ["Fin_random_F", getPos player, [], 5, "CAN_COLLIDE"]; _tier setVariable ["BIS_fnc_animalBehaviour_disable", true]; BACK = player; selectPlayer _tier;`<br>
--> wieder zurück LOKAL ausführen: `selectPlayer BACK`
+-> wieder zurück LOKAL ausführen:<br>
+`selectPlayer BACK`
 
 ## Aktive Spielerradare erkennen
--> LOKAL ausführen:<br>
+-> Starten - LOKAL ausführen:<br>
     `[] spawn {TB_checkRadar = true;
     waitUntil {
         private _msg = "Aktiver Radar:";
@@ -28,5 +34,5 @@
         uiSleep 2;
         !TB_checkRadar
     }};`
-
-
+-> ENDE - LOKAL ausführen:<br>
+`TB_checkRadar = false`
