@@ -33,6 +33,6 @@
         if (_msg != "Aktiver Radar:") then {hintSilent _msg} else {hintSilent ""};
         uiSleep 2;
         !TB_checkRadar
-    }};`
+    }};`<br>
 -> ENDE - LOKAL ausführen:<br>
 `TB_checkRadar = false`
