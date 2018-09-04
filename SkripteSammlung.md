@@ -38,4 +38,4 @@
 `TB_checkRadar = false`
 
 ## KI nicht fliehen lassen
-{_x allowFleeing 0} forEach allGroups
+`{_x allowFleeing 0} forEach allGroups;`
