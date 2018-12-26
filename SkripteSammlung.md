@@ -40,7 +40,7 @@
 ## KI nicht fliehen lassen
 `{_x allowFleeing 0} forEach allGroups;`
 
-##TB Persistence in 3DEN Editor laden
+##TB Persistence in 3DEN Editor laden<br>
 `private _number = 1;
 {
     _x params ["_classname", "_pos", "_dir", "_up","_sim", "_name"];
@@ -74,5 +74,5 @@ forEach ((profileNamespace getVariable [format ["TB_persistence_%1", _number], [
     _vehicle setFuel _fuel;
         
     if (!_sim) then {_vehicle enableSimulationGlobal false};
-} forEach ((profileNamespace getVariable [format ["TB_persistence_%1", _number], [[], [], [], []]]) select 3);
+} forEach ((profileNamespace getVariable [format ["TB_persistence_%1", _number], [[], [], [], []]]) select 3);<br>
 `
