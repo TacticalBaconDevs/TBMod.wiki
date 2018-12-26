@@ -39,3 +39,39 @@
 
 ## KI nicht fliehen lassen
 `{_x allowFleeing 0} forEach allGroups;`
+
+##TB Persistence in 3DEN Editor laden
+`private _number = 1;
+{
+    _x params ["_classname", "_pos", "_dir", "_up","_sim", "_name"];
+
+    private _obj = create3DENEntity ["Object", _classname, ASLToATL _pos];
+        
+    _obj setVectorDirAndUp [_dir, _up];
+    _obj setPosASL _pos;
+
+    if (!_sim) then {_obj enableSimulationGlobal false};
+}
+forEach ((profileNamespace getVariable [format ["TB_persistence_%1", _number], [[], [], [], []]]) select 2);
+
+{
+    _x params ["_class", "_pos", "_dir", "_up", "_sim", "_vanillaCargo", "_aceCargo", "_dmg", "_ammo", "_fuel", "_crew", "_name"];
+    
+    private _vehicle = create3DENEntity ["Object", _class, ASLToATL _pos, (_crew select 1) isEqualTo []];
+            
+        
+    _vehicle setVectorDirAndUp [_dir, _up];
+        
+    if !(_dmg isEqualTo []) then {
+        {
+            _vehicle setHitPointDamage [_x, (_dmg select 1) select _forEachIndex];
+        }
+            forEach (_dmg select 0);
+    };
+        
+    { _vehicle setMagazineTurretAmmo _x} forEach _ammo;
+
+    _vehicle setFuel _fuel;
+        
+    if (!_sim) then {_vehicle enableSimulationGlobal false};
+} forEach ((profileNamespace getVariable [format ["TB_persistence_%1", _number], [[], [], [], []]]) select 3);`
