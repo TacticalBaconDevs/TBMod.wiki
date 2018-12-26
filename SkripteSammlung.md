@@ -74,4 +74,5 @@ forEach ((profileNamespace getVariable [format ["TB_persistence_%1", _number], [
     _vehicle setFuel _fuel;
         
     if (!_sim) then {_vehicle enableSimulationGlobal false};
-} forEach ((profileNamespace getVariable [format ["TB_persistence_%1", _number], [[], [], [], []]]) select 3);`
+} forEach ((profileNamespace getVariable [format ["TB_persistence_%1", _number], [[], [], [], []]]) select 3);
+`
