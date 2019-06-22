@@ -57,15 +57,14 @@ Weitere Skripte: https://github.com/TacticalBaconDevs/TBMod/blob/master/infos/de
 ***
 
 ## Heli Missions Start
-if(isServer) then {
-    private _groups = [alpha,bravo,charlie,delta];
-    private _helis = [alphaheli,bravoheli,charlieheli,deltaheli];
-    if (count _groups != count _helis) then {
-        (format ["[TBMod] Anzahl Groups/Heli unterschiedlich"]) remoteExecCall ["systemChat"];
-    }else{
-        for "_i" from 0 to (count _helis -1) do {
-            {_x moveInCargo (_helis select _i)} forEach units (_groups select _i);
-        };
-        
-    };
-};
+`if(isServer) then {`
+    `private _groups = [alpha,bravo,charlie,delta];`
+    `private _helis = [alphaheli,bravoheli,charlieheli,deltaheli];`
+    `if (count _groups != count _helis) then {`
+        `(format ["[TBMod] Anzahl Groups/Heli unterschiedlich"]) remoteExecCall ["systemChat"];`
+    `}else{`
+        `for "_i" from 0 to (count _helis -1) do {`
+            `{_x moveInCargo (_helis select _i)} forEach units (_groups select _i);`
+        `};`
+    `};`
+`};`
