@@ -57,7 +57,7 @@ Weitere Skripte: https://github.com/TacticalBaconDevs/TBMod/blob/master/infos/de
 ***
 
 ## Heli Missions Start
-`if(isServer) then {
+if(isServer) then {
     private _groups = [alpha,bravo,charlie,delta];
     private _helis = [alphaheli,bravoheli,charlieheli,deltaheli];
     if (count _groups != count _helis) then {
@@ -68,4 +68,4 @@ Weitere Skripte: https://github.com/TacticalBaconDevs/TBMod/blob/master/infos/de
         };
         
     };
-};`
+};
