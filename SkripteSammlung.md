@@ -81,9 +81,10 @@ if(isServer) then {
     if (count _groups != count _helis) then {
         (format ["[TBMod] Anzahl Groups/Heli unterschiedlich"]) remoteExecCall ["systemChat"];
     }else{
-        for "_i" from 0 to (count _helis -1) do {
-            {_x moveInCargo (_helis select _i)} forEach units (_groups select _i);
-        };
+        {
+            _index = _forEachIndex;
+            {_x moveInCargo (_helis # _index)} forEach units (_groups # _index); 
+        } forEach _helis;
     };
 };
 ```
