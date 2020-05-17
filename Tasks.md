@@ -1,10 +1,9 @@
 # Folder Structure
 
 Missionfolder
--init.sqf
--tasks
---t1.sqf
-....
+- init.sqf
+- tasks
+    - t1.sqf
 
 # init.sqf
 
