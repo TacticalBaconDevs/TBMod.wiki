@@ -99,8 +99,8 @@ publicVariable "TB_yolo";
 ```
 
 Um alle wieder aus dem Zuschauer zu holen einfach (LOKAL AUSFÜHREN):
-```SQF {[_x] call TB_delete} forEach allPlayers;```
-ODER ABER GLOBAL: ```SQF [player] call TB_delete```
+`{[_x] call TB_delete} forEach allPlayers`
+ODER ABER GLOBAL: `[player] call TB_delete`
 
 ```SQF
 if (isNil "TB_yolo") then
