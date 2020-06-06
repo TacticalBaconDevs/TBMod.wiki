@@ -88,3 +88,76 @@ if(isServer) then {
     };
 };
 ```
+
+## YOLO System
+Du musst Admin sein und die Console im Escapemenü haben ODER du nutzt den Wellencounter
+
+Sobald du den Code ausführst ist das System scharf (LOKAL):
+```SQF
+TB_yolo = true;
+publicVariable "TB_yolo";
+```
+
+Um alle wieder aus dem Zuschauer zu holen einfach (LOKAL AUSFÜHREN):
+```SQF {[_x] call TB_delete} forEach allPlayers;```
+ODER ABER GLOBAL: ```SQF [player] call TB_delete```
+
+```SQF
+if (isNil "TB_yolo") then
+{
+    TB_yolo = false;
+    publicVariable "TB_yolo";
+};
+
+if (isNil "TB_delete") then
+{
+    TB_delete = {
+        params [["_unit", player]];
+        
+        if (getPlayerUid _unit in TB_dead) then
+        {
+            TB_dead = TB_dead - [getPlayerUid _unit];
+            publicVariable "TB_dead";
+            [false] remoteExec ["ace_spectator_fnc_setSpectator", _unit];
+        };
+    };
+    publicVariable "TB_delete";
+};
+
+if (isNil "TB_dead") then
+{
+    TB_dead = [];
+    publicVariable "TB_dead";
+}
+else
+{
+    if (TB_yolo && getPlayerUid player in TB_dead) then
+    {
+        [true] call ace_spectator_fnc_setSpectator;
+        systemChat "Du wurdest wieder in den Spectator gesetzt, da du noch Tod bist!";
+    };
+};
+
+[
+    "CAManBase",
+    "Killed",
+    {
+        params ["_unit"];
+
+        if (local _unit && isPlayer _unit) then
+        {
+            if (TB_yolo && !(getPlayerUid _unit in TB_dead)) then
+            {
+                TB_dead pushBackUnique (getPlayerUid _unit);
+                publicVariable "TB_dead";
+                
+                [true] remoteExec ["ace_spectator_fnc_setSpectator", _unit]
+                //[true] call ace_spectator_fnc_setSpectator;
+            };
+        };
+    },
+    true,
+    [],
+    true
+] call CBA_fnc_addClassEventHandler;
+```
