@@ -53,6 +53,7 @@ Mit den Parametern:
 ```
 ["TBMod_spectrum_scanEvent", {
     params ["_unit", "_freq", "_strength"];
+    systemChat format ["%1 hat die Frequenz %2 mit der Stärke %3 gescannt!", name _unit, _freq, _strength]; 
 }] call CBA_fnc_addEventHandler;
 ```
 
@@ -65,6 +66,7 @@ Mit den Parametern:
 ```
 ["TBMod_spectrum_transferEvent", {
     params ["_unit", "_freq", "_strength"];
+    systemChat format ["%1 hat auf der Frequenz %2 mit der Stärke %3 etwas übertragen!", name _unit, _freq, _strength]; 
 }] call CBA_fnc_addEventHandler;
 ```
 
