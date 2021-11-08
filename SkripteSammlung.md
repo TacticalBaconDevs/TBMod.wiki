@@ -89,6 +89,42 @@ if(isServer) then {
 };
 ```
 
+## StealthHeli deaktivieren
+Per TargetExec bei einem im Heli
+```SQF
+### Deaktivieren in der Mission
+(vehicle player) setVariable ["TBmod_stealthvehicle_activateStealth", false, true];
+{
+    [_x, false] remoteExecCall ["setCaptive", _x];
+} forEach (crew (vehicle player));
+```
+
+## Rollen blockieren für Missionbauer
+```SQF
+TB_blacklistRollen = ["lead", "pilot"];
+```
+
+## Rollen umbenennen für Missionbauer
+```SQF
+TB_customName = [
+        "Truppführer",              // lead
+        "Grenadier",                // grena
+        "Kampfsanitäter",           // sani -> feste Sanifähigkeiten
+        "Unterstützungsschütze",    // mg
+        "Sprengmeister",            // spreng -> feste Pionierfähigkeit
+        "Anti-Fahrzeug",            // aaat -> feste höhere Inventartragefähigkeit
+        "Munitionsträger",          // trag -> feste hohe Kistentragekraft, höhere Inventartragefähigkeit
+        "Gruppenaufklärer",         // dmr
+        "Pilot",                    // pilot -> feste Sanifähigkeiten, Pionierfähigkeit, hohe Kistentragekraft
+        "AufklärerSniper",          // sniper
+        "AufklärerSpotter",         // spotter
+        "DrohnenOP",                // jtac
+        "Arzt",                     // arzt -> feste Sanifähigkeiten
+        "Schütze",                  // rifle
+        "Pionier"                   // pionier -> feste Pionierfähigkeit, hohe Kistentragekraft, höhere Inventartragefähigkeit
+    ];
+```
+
 ## YOLO System
 Du musst Admin sein und die Console im Escapemenü haben ODER du nutzt den Wellencounter
 
