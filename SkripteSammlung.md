@@ -100,6 +100,7 @@ Per TargetExec bei einem im Heli
 ```
 
 ## Rollen blockieren für Missionbauer
+verfügbar: lead, grena, sani, mg, spreng, aaat, trag, dmr, pilot, sniper, spotter, jtac, arzt, rifle, pionier
 ```SQF
 TB_blacklistRollen = ["lead", "pilot"];
 ```
